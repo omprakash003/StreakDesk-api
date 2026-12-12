@@ -1,5 +1,6 @@
 package com.om.streakdesk.Controller;
 
+import com.om.streakdesk.DTO.UserDTO;
 import com.om.streakdesk.DTO.UserUpdateDTO;
 import com.om.streakdesk.Entity.Activities;
 import com.om.streakdesk.Entity.Users;
@@ -41,9 +42,14 @@ public class UserController {
         return new ResponseEntity<>("Deletion failed",HttpStatus.NOT_ACCEPTABLE);
 
     }
-    @GetMapping("/get-activities")
+    @GetMapping("/get-activities/{userId}")
     public ResponseEntity<List<Activities>>getActivities(@PathVariable Integer userId){
         return new ResponseEntity<>(userService.getActivity(userId),HttpStatus.OK);
+
+    }
+    @GetMapping("/get/{username}")
+    public ResponseEntity<UserDTO> getUserDetails(@PathVariable String username){
+        return new ResponseEntity<>(userService.getUser(username),HttpStatus.FOUND);
 
     }
 

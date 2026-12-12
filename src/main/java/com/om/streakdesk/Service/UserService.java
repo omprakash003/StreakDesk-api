@@ -1,5 +1,6 @@
 package com.om.streakdesk.Service;
 
+import com.om.streakdesk.DTO.UserDTO;
 import com.om.streakdesk.DTO.UserUpdateDTO;
 import com.om.streakdesk.Entity.ActLogs;
 import com.om.streakdesk.Entity.Activities;
@@ -18,13 +19,24 @@ public class UserService {
     private UserRepository userRepository;
     @Autowired
     private ActivityEntryService activityEntryService;
+    private boolean ValidUsername(String username){
+        if(username.length()>15){
+            return false;
+        }
+        return username != null && username.matches("^[a-zA-Z]+$");
+    }
     public boolean saveUser(Users user){
         if(user.getUserName()!=null){
-        String normalizedUsername = user.getUserName().trim();
-            if(userRepository.existsByUserName(normalizedUsername)){
+        String normalizedUsername = user.getUserName().trim().toLowerCase();
+            if(userRepository.existsByUserName(normalizedUsername) ){
                 throw new ResourceExists(user.getUserName()+" already exists choose another.");
             }
+            if(!ValidUsername(normalizedUsername)){
+                throw  new ResourceExists("Invalid user name format");
+            }
+            user.setUserName(normalizedUsername);
         }
+
 
 
         userRepository.save(user);
@@ -67,5 +79,12 @@ public class UserService {
         );
         return user.getActivitiesList();
 
+    }
+    public UserDTO getUser(String username){
+        Users user=userRepository.findByUserName(username.toLowerCase()).orElseThrow(
+                ()->new ResourceExists("No user found")
+        );
+        UserDTO userDTO=new UserDTO(user);
+        return userDTO;
     }
 }
