@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/log")
+@CrossOrigin(origins = {"http://localhost:5173"})
 public class LogEntryController {
     private final Integer userId=4;
     @Autowired

@@ -15,6 +15,7 @@ import java.util.List;
 
 @Controller
 @RequestMapping("/user")
+@CrossOrigin(origins = {"http://localhost:5173"})
 public class UserController {
     @Autowired
     private UserService  userService;

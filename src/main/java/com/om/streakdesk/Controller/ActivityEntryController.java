@@ -13,6 +13,7 @@ import java.util.List;
 
 @Controller
 @RequestMapping("/activity")
+@CrossOrigin(origins = {"http://localhost:5173"})
 public class ActivityEntryController {
     private final Integer userId=4;
     @Autowired
