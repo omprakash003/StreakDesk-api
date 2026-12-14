@@ -36,6 +36,11 @@ public class LogEntryController {
         StreakStatsDTO sd=logEntryService.logStreak(actId,userId);
         return new ResponseEntity<>(sd,HttpStatus.OK);
     }
+    @GetMapping("/get-streak/{actId}/{userId}")
+    public ResponseEntity<StreakStatsDTO>getStreakStats(@PathVariable Integer actId,@PathVariable Integer userId){
+        StreakStatsDTO sd=logEntryService.getStreakStats(actId,userId);
+        return new ResponseEntity<>(sd,HttpStatus.OK);
+    }
 
 
 }
