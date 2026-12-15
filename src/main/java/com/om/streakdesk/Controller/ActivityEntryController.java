@@ -34,8 +34,8 @@ public class ActivityEntryController {
         }
         return new ResponseEntity<>("update Failed",HttpStatus.CONFLICT);
     }
-    @GetMapping("/get-logs")
-    public ResponseEntity<List<ActLogs>>getLogs(@RequestBody Integer actId){
+    @GetMapping("/get-logs/{actId}")
+    public ResponseEntity<List<ActLogs>>getLogs(@PathVariable Integer actId){
         List<ActLogs> logs=activityEntryService.getActivityLogs(actId,userId);
         return new ResponseEntity<>(logs,HttpStatus.OK);
 
